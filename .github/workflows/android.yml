@@ -25,8 +25,11 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
-        
+        shell: bash
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
+
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
